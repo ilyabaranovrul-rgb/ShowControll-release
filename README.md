@@ -1,86 +1,75 @@
 <div align="center">
 
+<img src="showcontroll.png" width="108" alt="ShowControll">
+
 # ShowControll
 
-**Show control for audio and video on Windows and macOS**<br>
-**Управление шоу для звука и видео на Windows и macOS**
+**Управление звуком, видео и сценическими командами для живых шоу**  
+Live show control for audio, video, MIDI and OSC
 
-[![Latest release](https://img.shields.io/github/v/release/ilyabaranovrul-rgb/ShowControll-release?label=latest&color=orange)](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest)
-![Platforms](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-blue)
-[![Downloads](https://img.shields.io/github/downloads/ilyabaranovrul-rgb/ShowControll-release/total?color=green)](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases)
+[![Windows x64 · EXE](https://img.shields.io/badge/Windows%20x64%20%C2%B7%20EXE-1769AA?style=for-the-badge)](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest/download/ShowControll-Setup.exe) [![macOS Apple Silicon · DMG](https://img.shields.io/badge/macOS%20Apple%20Silicon%20%C2%B7%20DMG-384657?style=for-the-badge)](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest/download/ShowControll-Mac.dmg)
+
+[Последняя версия · Latest release](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest)　 • 　[Все версии · All releases](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases)　 • 　[English](#english)
 
 </div>
 
+## Установка
+
+| Система | Скачать | Первый запуск |
+| --- | --- | --- |
+| Windows 10 / 11, 64 бита | [ShowControll-Setup.exe](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest/download/ShowControll-Setup.exe) | Запустите установщик из своей учётной записи. |
+| macOS 12+, Apple Silicon (M1 и новее) | [ShowControll-Mac.dmg](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest/download/ShowControll-Mac.dmg) | Откройте образ, перетащите ShowControll в «Программы» и запустите оттуда. |
+
+Для установки достаточно одного файла из таблицы. Файлы `.json` и `.nupkg` на странице релиза нужны для автообновления.
+
+**Обновления** доступны в **Help → Check for updates…**. Для проверки при запуске включите **Check for updates at startup**. В **Update channel** выберите **Stable** для выступлений или **Beta** для тестирования.
+
+<details>
+<summary>Первый запуск и предупреждения системы</summary>
+
+Установщик Windows не имеет цифровой подписи издателя. На Mac используется локальная подпись без нотариального заверения Apple. Система может показать предупреждение. Перед запуском проверьте источник файла и его SHA-256 в разделе Assets соответствующего релиза. При первом использовании камеры и микрофона macOS запросит разрешение.
+
+</details>
+
+## Работа с шоу
+
+| Задача | Возможности |
+| --- | --- |
+| Запуск по GO | Кью-листы, группы, паузы, фейды, циклы и секции |
+| Репетиции | Сетка BPM, маркеры, отсчёт перед стартом и таймкод |
+| Звук и видео | Матрица маршрутизации, несколько аудиоустройств, видеовыходы, маппинг, камеры и микрофоны |
+| Управление оборудованием | Секвенсоры MIDI и OSC, сетевой MIDI, приём OSC и широковещательная отправка |
+| Работа команды | Экран сцены, веб-пульт для телефона или планшета, резервный компьютер и журнал шоу |
+
+### Как перенести OSC-секвенцию
+
+1. Откройте OSC cue и выберите **Network → Sequence… → Export…**.
+2. Перенесите файл `.oscseq` на другой компьютер с ShowControll 1.3.37 или новее.
+3. В новой OSC cue откройте **Network → Sequence… → Import…**, выберите файл и нажмите **Save track**.
+
+Файл сохраняет команды, время, циклы и карту темпа. На втором компьютере остаются его IP и порт. Проверьте получателя перед **Play test** — кнопка отправляет реальные команды.
+
 ---
 
-## 🇬🇧 English
+## English
 
-### Download
+**Windows 10 / 11 x64** · [Download the installer](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest/download/ShowControll-Setup.exe) and run it from your user account.  
+**macOS 12+ on Apple Silicon** · [Download the disk image](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest/download/ShowControll-Mac.dmg), drag ShowControll to Applications and launch it from there.
 
-| Device | Download | Install |
-|---|---|---|
-| 🪟 **Windows** 10 / 11 (64-bit) | **[⬇ ShowControll-Setup.exe](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest/download/ShowControll-Setup.exe)** | Run it, choose the folder. Updates itself (Help → Check for updates). |
-| 🍎 **macOS** 12+ (Apple Silicon: M1 and newer) | **[⬇ ShowControll-Mac.dmg](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest/download/ShowControll-Mac.dmg)** | Open it, drag ShowControll to Applications. |
+Use **Help → Check for updates…** or enable **Check for updates at startup**. Choose **Stable** for shows or **Beta** for testing. The updater reads the JSON and NUPKG files automatically.
 
-📋 [All versions and release notes](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases)
+The Windows installer is unsigned. The Mac app uses an ad hoc signature without Apple notarization. If your system shows a warning, check the source and SHA-256 digest in the release assets before opening the file.
 
-### Features
+### Running a show
 
-- Cue list with **GO**, groups, fades, loops and slices
-- Tempo grid and rehearsal markers, count-in before a marker
-- QLab-style routing matrix and patches, multiple audio devices
-- Video cues with outputs, mapping, warp and blend; cameras and microphone
-- Timecode, text, network cues, stage display
-- **MIDI** (imported MIDI files with a sequence editor), **OSC** and **network MIDI** (RTP-MIDI) control
-- Web remote for phones and tablets
-- Backup computer, show log, automatic updates
+- Launch cue lists, groups, fades, loops and slices with **GO**. Rehearse with beat grids, markers, count-ins and timecode.
+- Route audio across devices, map video outputs and work with cameras and microphones.
+- Sequence MIDI and OSC, receive OSC commands and connect network MIDI devices.
+- Use the stage display, web remote, backup computer and show log.
 
-### First start
+### Transfer an OSC sequence
 
-- **Windows:** if "Windows protected your PC" appears (the program is not signed yet), click **More info → Run anyway**. No administrator rights are needed. The Velopack installer `ShowControll-stable-Setup.exe` (installs to your user folder) is in each release too.
-- **macOS:** the app is not signed with a paid Apple account, so macOS cannot check the developer. Open **System Settings → Privacy & Security** and click **Open Anyway** next to the message about ShowControll (once). macOS asks for the microphone and camera the first time a cue uses them.
-- **New versions:** the app updates itself (Help → Check for updates). On a Mac you can also download the new `.dmg` and drag it over the old app.
+Choose **Network → Sequence… → Export…** and copy the `.oscseq` file to another computer running ShowControll 1.3.37 or later. Open a new OSC cue and choose **Network → Sequence… → Import… → Save track**.
 
-### Update channels
+Messages, timing, loops and the tempo map travel with the file. The destination IP and port stay local. Check the receiver before using **Play test**, which sends live commands.
 
-- **Stable**: tested releases (default).
-- **Beta**: new features first.
-
-Switch in ShowControll: **Help → Update channel**.
-
----
-
-## 🇷🇺 Русский
-
-### Скачать
-
-| Устройство | Скачать | Установка |
-|---|---|---|
-| 🪟 **Windows** 10 / 11 (64-бит) | **[⬇ ShowControll-Setup.exe](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest/download/ShowControll-Setup.exe)** | Запустите, выберите папку. Обновляется сама (Help → Check for updates). |
-| 🍎 **macOS** 12+ (Apple Silicon: M1 и новее) | **[⬇ ShowControll-Mac.dmg](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases/latest/download/ShowControll-Mac.dmg)** | Откройте и перетащите ShowControll в «Программы». |
-
-📋 [Все версии и описания изменений](https://github.com/ilyabaranovrul-rgb/ShowControll-release/releases)
-
-### Возможности
-
-- Кью-лист с **GO**, группы, фейды, лупы и слайсы
-- Темповая сетка и репетиционные маркеры, отсчёт перед маркером
-- Матрица маршрутизации и патчи как в QLab, несколько аудиоустройств
-- Видео-кью с выходами, маппингом, warp и blend; камеры и микрофон
-- Таймкод, текстовые и сетевые кью, экран сцены
-- Управление по **MIDI** (импорт MIDI-файлов с редактором последовательности), **OSC** и **сетевому MIDI** (RTP-MIDI)
-- Веб-пульт для телефона и планшета
-- Резервный компьютер, журнал шоу, автообновление
-
-### Первый запуск
-
-- **Windows:** если появится «Windows защитила ваш компьютер» (программа пока не подписана), нажмите **Подробнее → Выполнить в любом случае**. Права администратора не нужны. Установщик Velopack `ShowControll-stable-Setup.exe` (ставит в папку пользователя) есть в каждом релизе.
-- **macOS:** программа не подписана платным аккаунтом Apple, поэтому macOS не может проверить разработчика. Откройте **Системные настройки → Конфиденциальность и безопасность** и нажмите **«Всё равно открыть»** у сообщения о ShowControll (один раз). Микрофон и камеру macOS попросит разрешить при первом использовании.
-- **Новые версии:** программа обновляется сама (Help → Check for updates). На Mac можно также скачать новый `.dmg` и перетащить поверх старого приложения.
-
-### Каналы обновлений
-
-- **Stable**: проверенные релизы (по умолчанию).
-- **Beta**: новые возможности раньше всех.
-
-Переключение в программе: **Help → Update channel**.
